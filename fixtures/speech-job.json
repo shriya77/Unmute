@@ -1,0 +1,20 @@
+{
+  "status": "done",
+  "preview": null,
+  "result_url": "https://results.deapi.ai/21795621/bVuxbdlFBOk5zUSXyARPLy52Gvgwo6XsDUJemHbL.mp3?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=00352c2ff8087fa000000000b%2F20260926%2Feu-central-003%2Fs3%2Faws4_request&X-Amz-Date=20260926T060600Z&X-Amz-SignedHeaders=host&X-Amz-Expires=17999&X-Amz-Signature=ba905f36c848cc97cb8940ddf5c92323eedfbb40ad9ea878d4ab1285b88990ab",
+  "results_alt_formats": null,
+  "result": null,
+  "metadata": null,
+  "progress": 100,
+  "error_code": null,
+  "error_reason": null,
+  "retryable": null,
+  "refunded": null,
+  "failed_at": null,
+  "price": {
+    "amount": 0.00168429,
+    "is_estimated": false
+  },
+  "prompt_boosted": false,
+  "prompt_boost": null
+}

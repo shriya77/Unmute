@@ -1,0 +1,14 @@
+node_modules
+.next
+out
+.env*.local
+.env
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
+.vercel
+.claude/
+
+# TORGO audio and benchmark caches (npm run bench)
+/bench/torgo
+/bench/cache
