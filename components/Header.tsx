@@ -134,6 +134,16 @@ export function Header({ lamp, voice, learned, corrections, onNewVoice, onClearL
                   <Link href="/log" className="btn btn--soft btn--small">
                     Open your clarity log
                   </Link>
+                  <button
+                    type="button"
+                    className="btn btn--soft btn--small"
+                    onClick={() => {
+                      setOpen(false);
+                      window.dispatchEvent(new Event("unmute:tour"));
+                    }}
+                  >
+                    Take the tour
+                  </button>
                   {learned + corrections > 0 && (
                     <button type="button" className="btn btn--ghost btn--small" onClick={onClearLearned}>
                       Start learning over

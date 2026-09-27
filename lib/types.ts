@@ -46,15 +46,36 @@ export interface ReconstructRequest {
   vocabulary?: string[];
   /** Sentences they've confirmed before that sound like this transcript, closest first. */
   likely?: string[];
+  /** In conversation mode: what the other person just said, most recent last. */
+  partner?: string[];
+}
+
+/** One turn in conversation mode. */
+export interface Turn {
+  who: "me" | "them";
+  text: string;
+}
+
+export interface RepliesRequest {
+  /** What the other person just said. */
+  partner: string;
+  /** The conversation so far, oldest first. */
+  recent?: Turn[];
+  topic?: string;
+  vocabulary?: string[];
 }
 
 export interface ServiceStatus {
   /** True when that service is running on canned demo data instead of the real API. */
   mock: { deapi: boolean; gemini: boolean };
+  /** Development: transcription runs on local Whisper instead of deAPI. */
+  localWhisper?: boolean;
 }
 
 export interface ApiError {
   error: string;
   /** Seconds to wait before retrying, when the upstream rate-limited us. */
   retryAfter?: number;
+  /** Refused by the safety check (not a failure; trying again won't help). */
+  blocked?: boolean;
 }

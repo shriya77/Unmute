@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { blobDuration } from "@/lib/client/audio";
-import { ApiFailure, startVideo, videoProgress } from "@/lib/client/api";
+import { ApiFailure, checkPhoto, startVideo, videoProgress } from "@/lib/client/api";
 import { PhotoError, prepareFace, type FacePhoto } from "@/lib/client/image";
 import { forgetFace, loadFace, saveFace, type FaceProfile } from "@/lib/client/store";
 import { AlertIcon, CloseIcon, DownloadIcon, LockIcon, RedoIcon, ShareIcon, UploadIcon, VideoIcon } from "./icons";
@@ -13,7 +13,7 @@ const GIVE_UP_MS = 8 * 60_000;
 
 type Step =
   | { k: "loading" }
-  | { k: "photo"; picked: FacePhoto | null; consent: boolean; error?: string }
+  | { k: "photo"; picked: FacePhoto | null; consent: boolean; error?: string; checking?: boolean }
   | { k: "ready" }
   | { k: "making"; startedAt: number; progress: number | null }
   | { k: "done"; file: string }
@@ -91,6 +91,16 @@ export function VideoMessage({ text, audio, onClose }: Props) {
   };
 
   const acceptPhoto = async (photo: FacePhoto) => {
+    // A quick safety check before it's saved (the server checks again at video time).
+    setStep({ k: "photo", picked: photo, consent: true, checking: true });
+    try {
+      await checkPhoto(photo.image);
+    } catch (err) {
+      const message = err instanceof ApiFailure ? err.message : "Couldn't check that photo. Try again.";
+      if (alive.current) setStep({ k: "photo", picked: err instanceof ApiFailure && err.blocked ? null : photo, consent: false, error: message });
+      return;
+    }
+    if (!alive.current) return;
     const profile: FaceProfile = { ...photo, createdAt: Date.now() };
     await saveFace(profile);
     setFace(profile);
@@ -103,7 +113,7 @@ export function VideoMessage({ text, audio, onClose }: Props) {
     setNow(startedAt);
     setStep({ k: "making", startedAt, progress: null });
     try {
-      const id = await startVideo({ audio, image: face.image, seconds, width: face.width, height: face.height });
+      const id = await startVideo({ text, audio, image: face.image, seconds, width: face.width, height: face.height });
       while (alive.current) {
         await new Promise((r) => setTimeout(r, POLL_MS));
         if (!alive.current) return;
@@ -195,18 +205,32 @@ export function VideoMessage({ text, audio, onClose }: Props) {
             {pickedUrl && (
               <label className="consent">
                 <input type="checkbox" checked={step.consent} onChange={(e) => setStep({ ...step, consent: e.target.checked })} />
-                <span>This is a photo of me, and I&rsquo;m choosing to make videos of myself speaking.</span>
+                <span>This is a photo of me, I&rsquo;m an adult, and I&rsquo;m choosing to make videos of myself speaking.</span>
               </label>
             )}
             <div className="actions">
               {pickedUrl && step.picked ? (
-                <button type="button" className="btn btn--primary btn--medium" disabled={!step.consent} onClick={() => acceptPhoto(step.picked as FacePhoto)}>
-                  Use this photo
+                <button
+                  type="button"
+                  className="btn btn--primary btn--medium"
+                  disabled={!step.consent || step.checking}
+                  onClick={() => acceptPhoto(step.picked as FacePhoto)}
+                >
+                  {step.checking ? (
+                    <>
+                      <span className="spinner" /> Checking the photo…
+                    </>
+                  ) : (
+                    "Use this photo"
+                  )}
                 </button>
               ) : null}
               <label className="btn btn--soft btn--medium file-btn">
                 <UploadIcon size={20} /> {pickedUrl ? "Choose another" : "Choose a photo"}
-                <input type="file" accept="image/*" capture="user" className="visually-hidden" onChange={(e) => choosePhoto(e.target.files?.[0])} />
+                <input type="file" accept="image/*" capture="user" className="visually-hidden" onChange={(e) => {
+                    choosePhoto(e.target.files?.[0]);
+                    e.target.value = ""; // so choosing the same file again still works
+                  }} />
               </label>
             </div>
             <p className="video-card__private">

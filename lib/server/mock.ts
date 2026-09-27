@@ -3,6 +3,7 @@
 // stuttered speech, paired with what the speaker meant.
 
 import type { HeardWord, Reconstruction, Transcript } from "../types";
+import { instantReplies } from "../replies";
 
 interface Sample {
   heard: [string, number][];
@@ -97,4 +98,10 @@ export function basicCleanup(transcriptText: string): Reconstruction {
     ],
     unclear: true,
   };
+}
+
+/** Demo-mode (and fallback) quick replies: from the question itself, or friendly generic ones. */
+export function mockReplies(partner: string): string[] {
+  const quick = instantReplies(partner);
+  return quick.length ? quick : ["Yes, that sounds good.", "Can you say that again?", "Let me think."];
 }

@@ -12,7 +12,7 @@
 import { NextResponse } from "next/server";
 import type { ApiError } from "../types";
 
-export type Bucket = "transcribe" | "reconstruct" | "speak" | "design" | "video" | "poll";
+export type Bucket = "transcribe" | "reconstruct" | "replies" | "speak" | "design" | "video" | "moderate" | "poll";
 
 interface Limits {
   perMinute: number;
@@ -25,11 +25,15 @@ interface Limits {
 const LIMITS: Record<Bucket, Limits> = {
   transcribe: { perMinute: 12, perDay: 150, globalPerDay: envInt("UNMUTE_GLOBAL_DAILY_TRANSCRIBE", 1500) },
   reconstruct: { perMinute: 15, perDay: 200, globalPerDay: envInt("UNMUTE_GLOBAL_DAILY_RECONSTRUCT", 2000) },
+  // Quick replies in conversation mode: one per thing the other person says.
+  replies: { perMinute: 15, perDay: 200, globalPerDay: envInt("UNMUTE_GLOBAL_DAILY_REPLIES", 2000) },
   speak: { perMinute: 20, perDay: 250, globalPerDay: envInt("UNMUTE_GLOBAL_DAILY_SPEAK", 2500) },
   // Designing a voice is a one-time setup step; a few tries per visitor is plenty.
   design: { perMinute: 5, perDay: 30, globalPerDay: envInt("UNMUTE_GLOBAL_DAILY_DESIGN", 300) },
   // Video is the most expensive call by far.
   video: { perMinute: 2, perDay: 12, globalPerDay: envInt("UNMUTE_GLOBAL_DAILY_VIDEO", 150) },
+  // Checking a photo before it's saved for video messages.
+  moderate: { perMinute: 6, perDay: 40, globalPerDay: envInt("UNMUTE_GLOBAL_DAILY_MODERATE", 400) },
   // Checking on a video job. Frequent, cheap, and made by GET requests.
   poll: { perMinute: 40, perDay: 2000, globalPerDay: envInt("UNMUTE_GLOBAL_DAILY_POLL", 40000) },
 };

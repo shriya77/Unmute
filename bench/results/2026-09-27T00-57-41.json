@@ -1,0 +1,1161 @@
+{
+ "options": {
+  "PER_SPEAKER": 8,
+  "DISTRACTORS": 20,
+  "MIN_WORDS": 3
+ },
+ "rows": [
+  {
+   "speaker": "F01",
+   "prompt": "yet he still thinks as swiftly as ever.",
+   "clip": "bench/torgo/F01/Session1/wav_headMic/0105.wav",
+   "seconds": 4.8,
+   "heard": "Yeah, he's killed in his life for your armor.",
+   "heardConfidence": 0.4134777777777778,
+   "whisper": {
+    "right": false,
+    "wer": 1.125
+   },
+   "cold": {
+    "top": "Yeah, he's called in his life for your armor.",
+    "right": false,
+    "top3": false,
+    "wer": 1.125
+   },
+   "history": {
+    "top": "Yeah, he's skilled in his life for your armor.",
+    "right": false,
+    "top3": false,
+    "wer": 1.125,
+    "instant": false,
+    "score": null
+   },
+   "ms": {
+    "transcribe": null,
+    "cold": null,
+    "history": 3089,
+    "recall": 5.3
+   }
+  },
+  {
+   "speaker": "F01",
+   "prompt": "The quick brown fox jumps over the lazy dog.",
+   "clip": "bench/torgo/F01/Session1/wav_headMic/0031.wav",
+   "seconds": 4.6,
+   "heard": "The quick metal fuck comes over the lady knock.",
+   "heardConfidence": 0.5940666666666667,
+   "whisper": {
+    "right": false,
+    "wer": 0.5555555555555556
+   },
+   "cold": {
+    "top": "The quick brown fox jumps over the lazy dog.",
+    "right": true,
+    "top3": true,
+    "wer": 0
+   },
+   "history": {
+    "top": "The quick brown fox jumps over the lazy dog.",
+    "right": true,
+    "top3": true,
+    "wer": 0,
+    "instant": false,
+    "score": 0.619
+   },
+   "ms": {
+    "transcribe": null,
+    "cold": null,
+    "history": 1475,
+    "recall": 3.7
+   }
+  },
+  {
+   "speaker": "F01",
+   "prompt": "but he always answers, Banana oil!",
+   "clip": "bench/torgo/F01/Session1/wav_headMic/0028.wav",
+   "seconds": 3.6,
+   "heard": "But you're all right and you're all right, all right.",
+   "heardConfidence": 0.42508,
+   "whisper": {
+    "right": false,
+    "wer": 1.5
+   },
+   "cold": {
+    "top": "But you're all right.",
+    "right": false,
+    "top3": false,
+    "wer": 0.8333333333333334
+   },
+   "history": {
+    "top": "But you're all right.",
+    "right": false,
+    "top3": false,
+    "wer": 0.8333333333333334,
+    "instant": false,
+    "score": null
+   },
+   "ms": {
+    "transcribe": null,
+    "cold": null,
+    "history": 2216,
+    "recall": 3.6
+   }
+  },
+  {
+   "speaker": "F03",
+   "prompt": "If you destroy confidence in banks, you do something to the economy, he said.",
+   "clip": "bench/torgo/F03/Session2/wav_headMic/0007.wav",
+   "seconds": 9.3,
+   "heard": "If you destroy confidence in banks, you do something to the economy, he said.",
+   "heardConfidence": 0.8972357142857144,
+   "whisper": {
+    "right": true,
+    "wer": 0
+   },
+   "cold": {
+    "top": "If you destroy confidence in banks, you do something to the economy, he said.",
+    "right": true,
+    "top3": true,
+    "wer": 0
+   },
+   "history": {
+    "top": "If you destroy confidence in banks, you do something to the economy, he said.",
+    "right": true,
+    "top3": true,
+    "wer": 0,
+    "instant": true,
+    "score": 1
+   },
+   "ms": {
+    "transcribe": null,
+    "cold": null,
+    "history": null,
+    "recall": 4.4
+   }
+  },
+  {
+   "speaker": "F03",
+   "prompt": "Nobody really expects to evacuate.",
+   "clip": "bench/torgo/F03/Session3/wav_headMic/0123.wav",
+   "seconds": 5.1,
+   "heard": "Nobody really expects to evacuate.",
+   "heardConfidence": 0.91914,
+   "whisper": {
+    "right": true,
+    "wer": 0
+   },
+   "cold": {
+    "top": "Nobody really expects to evacuate.",
+    "right": true,
+    "top3": true,
+    "wer": 0
+   },
+   "history": {
+    "top": "Nobody really expects to evacuate.",
+    "right": true,
+    "top3": true,
+    "wer": 0,
+    "instant": true,
+    "score": 1
+   },
+   "ms": {
+    "transcribe": null,
+    "cold": null,
+    "history": null,
+    "recall": 4.1
+   }
+  },
+  {
+   "speaker": "F03",
+   "prompt": "Some hotels are available nearby.",
+   "clip": "bench/torgo/F03/Session3/wav_headMic/0063.wav",
+   "seconds": 2.8,
+   "heard": "Some hotels are a little nearby.",
+   "heardConfidence": 0.73625,
+   "whisper": {
+    "right": false,
+    "wer": 0.4
+   },
+   "cold": {
+    "top": "Some hotels are available nearby.",
+    "right": true,
+    "top3": true,
+    "wer": 0
+   },
+   "history": {
+    "top": "Some hotels are available nearby.",
+    "right": true,
+    "top3": true,
+    "wer": 0,
+    "instant": true,
+    "score": 0.845
+   },
+   "ms": {
+    "transcribe": null,
+    "cold": null,
+    "history": null,
+    "recall": 4
+   }
+  },
+  {
+   "speaker": "F03",
+   "prompt": "The dolphins swam around our boat.",
+   "clip": "bench/torgo/F03/Session2/wav_headMic/0131.wav",
+   "seconds": 6.4,
+   "heard": "The dolphins swam around our boat.",
+   "heardConfidence": 0.9170666666666666,
+   "whisper": {
+    "right": true,
+    "wer": 0
+   },
+   "cold": {
+    "top": "The dolphins swam around our boat.",
+    "right": true,
+    "top3": true,
+    "wer": 0
+   },
+   "history": {
+    "top": "The dolphins swam around our boat.",
+    "right": true,
+    "top3": true,
+    "wer": 0,
+    "instant": true,
+    "score": 1
+   },
+   "ms": {
+    "transcribe": null,
+    "cold": null,
+    "history": null,
+    "recall": 3.8
+   }
+  },
+  {
+   "speaker": "F03",
+   "prompt": "He is definitely a notch above us.",
+   "clip": "bench/torgo/F03/Session3/wav_headMic/0118.wav",
+   "seconds": 4,
+   "heard": "He's definitely a notch above us.",
+   "heardConfidence": 0.9771333333333333,
+   "whisper": {
+    "right": false,
+    "wer": 0.2857142857142857
+   },
+   "cold": {
+    "top": "He's definitely a notch above us.",
+    "right": false,
+    "top3": false,
+    "wer": 0.2857142857142857
+   },
+   "history": {
+    "top": "He is definitely a notch above us.",
+    "right": true,
+    "top3": true,
+    "wer": 0,
+    "instant": true,
+    "score": 1
+   },
+   "ms": {
+    "transcribe": 14880,
+    "cold": 1486,
+    "history": null,
+    "recall": 2.4
+   }
+  },
+  {
+   "speaker": "F03",
+   "prompt": "Each one volunteered to jump first.",
+   "clip": "bench/torgo/F03/Session3/wav_headMic/0067.wav",
+   "seconds": 2.7,
+   "heard": "Each one volunteered to jump first.",
+   "heardConfidence": 0.9023666666666665,
+   "whisper": {
+    "right": true,
+    "wer": 0
+   },
+   "cold": {
+    "top": "Each one volunteered to jump first.",
+    "right": true,
+    "top3": true,
+    "wer": 0
+   },
+   "history": {
+    "top": "Each one volunteered to jump first.",
+    "right": true,
+    "top3": true,
+    "wer": 0,
+    "instant": true,
+    "score": 1
+   },
+   "ms": {
+    "transcribe": 14336,
+    "cold": 1263,
+    "history": null,
+    "recall": 3.3
+   }
+  },
+  {
+   "speaker": "F03",
+   "prompt": "There was only one decision to be made.",
+   "clip": "bench/torgo/F03/Session3/wav_headMic/0084.wav",
+   "seconds": 4.7,
+   "heard": "There was only one decision to be made.",
+   "heardConfidence": 0.970425,
+   "whisper": {
+    "right": true,
+    "wer": 0
+   },
+   "cold": {
+    "top": "There was only one decision to be made.",
+    "right": true,
+    "top3": true,
+    "wer": 0
+   },
+   "history": {
+    "top": "There was only one decision to be made.",
+    "right": true,
+    "top3": true,
+    "wer": 0,
+    "instant": true,
+    "score": 1
+   },
+   "ms": {
+    "transcribe": 14549,
+    "cold": 3542,
+    "history": null,
+    "recall": 4.1
+   }
+  },
+  {
+   "speaker": "F03",
+   "prompt": "The results were very disappointing.",
+   "clip": "bench/torgo/F03/Session3/wav_headMic/0130.wav",
+   "seconds": 3.1,
+   "heard": "The results were very disappointing.",
+   "heardConfidence": 0.9374800000000001,
+   "whisper": {
+    "right": true,
+    "wer": 0
+   },
+   "cold": {
+    "top": "The results were very disappointing.",
+    "right": true,
+    "top3": true,
+    "wer": 0
+   },
+   "history": {
+    "top": "The results were very disappointing.",
+    "right": true,
+    "top3": true,
+    "wer": 0,
+    "instant": true,
+    "score": 1
+   },
+   "ms": {
+    "transcribe": 14186,
+    "cold": 1555,
+    "history": null,
+    "recall": 4.4
+   }
+  },
+  {
+   "speaker": "F04",
+   "prompt": "This is not a program of socialized medicine.",
+   "clip": "bench/torgo/F04/Session2/wav_headMic/0144.wav",
+   "seconds": 6.5,
+   "heard": "This is not a program of socialized medicine.",
+   "heardConfidence": 0.9774499999999999,
+   "whisper": {
+    "right": true,
+    "wer": 0
+   },
+   "cold": {
+    "top": "This is not a program of socialized medicine.",
+    "right": true,
+    "top3": true,
+    "wer": 0
+   },
+   "history": {
+    "top": "This is not a program of socialized medicine.",
+    "right": true,
+    "top3": true,
+    "wer": 0,
+    "instant": true,
+    "score": 1
+   },
+   "ms": {
+    "transcribe": 14403,
+    "cold": 1469,
+    "history": null,
+    "recall": 3.9
+   }
+  },
+  {
+   "speaker": "F04",
+   "prompt": "You'd be better off taking a cold shower.",
+   "clip": "bench/torgo/F04/Session1/wav_arrayMic/0131.wav",
+   "seconds": 4.1,
+   "heard": "you'd be better off taking a cold shower",
+   "heardConfidence": 0.9453875,
+   "whisper": {
+    "right": true,
+    "wer": 0
+   },
+   "cold": {
+    "top": "You'd be better off taking a cold shower.",
+    "right": true,
+    "top3": true,
+    "wer": 0
+   },
+   "history": {
+    "top": "You'd be better off taking a cold shower.",
+    "right": true,
+    "top3": true,
+    "wer": 0,
+    "instant": true,
+    "score": 1
+   },
+   "ms": {
+    "transcribe": 14663,
+    "cold": 3047,
+    "history": null,
+    "recall": 3.2
+   }
+  },
+  {
+   "speaker": "F04",
+   "prompt": "Except in the winter when the ooze or snow or ice prevents,",
+   "clip": "bench/torgo/F04/Session1/wav_arrayMic/0092.wav",
+   "seconds": 6.2,
+   "heard": "except in the winter when the ooze or snow or ice prevents.",
+   "heardConfidence": 0.9138583333333333,
+   "whisper": {
+    "right": true,
+    "wer": 0
+   },
+   "cold": {
+    "top": "except in the winter when the snow or ice prevents.",
+    "right": false,
+    "top3": false,
+    "wer": 0.16666666666666666
+   },
+   "history": {
+    "top": "Except in the winter when the ooze or snow or ice prevents,",
+    "right": true,
+    "top3": true,
+    "wer": 0,
+    "instant": true,
+    "score": 1
+   },
+   "ms": {
+    "transcribe": 14994,
+    "cold": 2414,
+    "history": null,
+    "recall": 4.2
+   }
+  },
+  {
+   "speaker": "M01",
+   "prompt": "This is not a program of socialized medicine.",
+   "clip": "bench/torgo/M01/Session2_3/wav_headMic/0160.wav",
+   "seconds": 6.8,
+   "heard": "This is not a program of Northern Lights Medicine.",
+   "heardConfidence": 0.7496111111111111,
+   "whisper": {
+    "right": false,
+    "wer": 0.25
+   },
+   "cold": {
+    "top": "This is not a program of Northern Lights Medicine.",
+    "right": false,
+    "top3": false,
+    "wer": 0.25
+   },
+   "history": {
+    "top": "This is not a program of socialized medicine.",
+    "right": true,
+    "top3": true,
+    "wer": 0,
+    "instant": false,
+    "score": 0.707
+   },
+   "ms": {
+    "transcribe": 14641,
+    "cold": 2019,
+    "history": 2089,
+    "recall": 5
+   }
+  },
+  {
+   "speaker": "M01",
+   "prompt": "I can read",
+   "clip": "bench/torgo/M01/Session1/wav_headMic/0058.wav",
+   "seconds": 4.3,
+   "heard": "I can read.",
+   "heardConfidence": 0.7918666666666666,
+   "whisper": {
+    "right": true,
+    "wer": 0
+   },
+   "cold": {
+    "top": "I can read.",
+    "right": true,
+    "top3": true,
+    "wer": 0
+   },
+   "history": {
+    "top": "I can read",
+    "right": true,
+    "top3": true,
+    "wer": 0,
+    "instant": true,
+    "score": 1
+   },
+   "ms": {
+    "transcribe": 13468,
+    "cold": 1080,
+    "history": null,
+    "recall": 1.5
+   }
+  },
+  {
+   "speaker": "M01",
+   "prompt": "but he always answers, \"Banana oil!\"",
+   "clip": "bench/torgo/M01/Session1/wav_headMic/0041.wav",
+   "seconds": 7.2,
+   "heard": "Birdie always ends with banana oil.",
+   "heardConfidence": 0.5783833333333334,
+   "whisper": {
+    "right": false,
+    "wer": 0.6666666666666666
+   },
+   "cold": {
+    "top": "Bertie always ends with banana oil.",
+    "right": false,
+    "top3": false,
+    "wer": 0.6666666666666666
+   },
+   "history": {
+    "top": "But he always answers, \"Banana oil!\"",
+    "right": true,
+    "top3": true,
+    "wer": 0,
+    "instant": false,
+    "score": 0.678
+   },
+   "ms": {
+    "transcribe": 14293,
+    "cold": 6034,
+    "history": 3272,
+    "recall": 3.2
+   }
+  },
+  {
+   "speaker": "M01",
+   "prompt": "A long, flowing beard clings to his chin,",
+   "clip": "bench/torgo/M01/Session1/wav_headMic/0013.wav",
+   "seconds": 7.9,
+   "heard": "And I'm flying between the regions.",
+   "heardConfidence": 0.5571,
+   "whisper": {
+    "right": false,
+    "wer": 1
+   },
+   "cold": {
+    "top": "I'm flying between the regions.",
+    "right": false,
+    "top3": false,
+    "wer": 1
+   },
+   "history": {
+    "top": "I'm flying between the regions.",
+    "right": false,
+    "top3": false,
+    "wer": 1,
+    "instant": false,
+    "score": null
+   },
+   "ms": {
+    "transcribe": 13977,
+    "cold": 1274,
+    "history": 1565,
+    "recall": 3.5
+   }
+  },
+  {
+   "speaker": "M02",
+   "prompt": "The job provides many benefits.",
+   "clip": "bench/torgo/M02/Session2/wav_headMic/0213.wav",
+   "seconds": 7.9,
+   "heard": "The drive provides many benefits.",
+   "heardConfidence": 0.8759,
+   "whisper": {
+    "right": false,
+    "wer": 0.2
+   },
+   "cold": {
+    "top": "The SSD drive provides many benefits.",
+    "right": false,
+    "top3": false,
+    "wer": 0.4
+   },
+   "history": {
+    "top": "The job provides many benefits.",
+    "right": true,
+    "top3": true,
+    "wer": 0,
+    "instant": true,
+    "score": 0.815
+   },
+   "ms": {
+    "transcribe": null,
+    "cold": null,
+    "history": null,
+    "recall": 2.1
+   }
+  },
+  {
+   "speaker": "M02",
+   "prompt": "I can read",
+   "clip": "bench/torgo/M02/Session1/wav_headMic/0103.wav",
+   "seconds": 5.2,
+   "heard": "I can read.",
+   "heardConfidence": 0.9229666666666666,
+   "whisper": {
+    "right": true,
+    "wer": 0
+   },
+   "cold": {
+    "top": "I can read.",
+    "right": true,
+    "top3": true,
+    "wer": 0
+   },
+   "history": {
+    "top": "I can read",
+    "right": true,
+    "top3": true,
+    "wer": 0,
+    "instant": true,
+    "score": 1
+   },
+   "ms": {
+    "transcribe": null,
+    "cold": null,
+    "history": null,
+    "recall": 1.9
+   }
+  },
+  {
+   "speaker": "M03",
+   "prompt": "he dresses himself in an ancient black frock coat,",
+   "clip": "bench/torgo/M03/Session2/wav_headMic/0100.wav",
+   "seconds": 5.5,
+   "heard": "He dresses himself in an ancient black frock coat.",
+   "heardConfidence": 0.9785888888888888,
+   "whisper": {
+    "right": true,
+    "wer": 0
+   },
+   "cold": {
+    "top": "He dresses himself in an ancient black frock coat.",
+    "right": true,
+    "top3": true,
+    "wer": 0
+   },
+   "history": {
+    "top": "he dresses himself in an ancient black frock coat,",
+    "right": true,
+    "top3": true,
+    "wer": 0,
+    "instant": true,
+    "score": 1
+   },
+   "ms": {
+    "transcribe": 15901,
+    "cold": 2509,
+    "history": null,
+    "recall": 5.2
+   }
+  },
+  {
+   "speaker": "M03",
+   "prompt": "When he speaks, his voice is just a bit cracked and quivers a trifle.",
+   "clip": "bench/torgo/M03/Session2/wav_headMic/0102.wav",
+   "seconds": 7.2,
+   "heard": "When he speaks, his voice is just a bit cracked and quivers a trifle.",
+   "heardConfidence": 0.9449142857142857,
+   "whisper": {
+    "right": true,
+    "wer": 0
+   },
+   "cold": {
+    "top": "When he speaks, his voice is just a bit cracked and quivers a trifle.",
+    "right": true,
+    "top3": true,
+    "wer": 0
+   },
+   "history": {
+    "top": "When he speaks, his voice is just a bit cracked and quivers a trifle.",
+    "right": true,
+    "top3": true,
+    "wer": 0,
+    "instant": true,
+    "score": 1
+   },
+   "ms": {
+    "transcribe": 16225,
+    "cold": 9000,
+    "history": null,
+    "recall": 5
+   }
+  },
+  {
+   "speaker": "M03",
+   "prompt": "Well, he is nearly ninety-three years old;",
+   "clip": "bench/torgo/M03/Session2/wav_headMic/0014.wav",
+   "seconds": 4.7,
+   "heard": "Well, he is nearly 93 years old.",
+   "heardConfidence": 0.9486857142857142,
+   "whisper": {
+    "right": true,
+    "wer": 0
+   },
+   "cold": {
+    "top": "Well, he is nearly 93 years old.",
+    "right": true,
+    "top3": true,
+    "wer": 0
+   },
+   "history": {
+    "top": "Well, he is nearly ninety-three years old;",
+    "right": true,
+    "top3": true,
+    "wer": 0,
+    "instant": true,
+    "score": 1
+   },
+   "ms": {
+    "transcribe": 14403,
+    "cold": 1584,
+    "history": null,
+    "recall": 3.6
+   }
+  },
+  {
+   "speaker": "M03",
+   "prompt": "If you destroy confidence in banks, you do something to the economy, he said.",
+   "clip": "bench/torgo/M03/Session2/wav_headMic/0245.wav",
+   "seconds": 6.2,
+   "heard": "If you destroy confidence in banks, you do something to the economy, he said.",
+   "heardConfidence": 0.9714571428571429,
+   "whisper": {
+    "right": true,
+    "wer": 0
+   },
+   "cold": {
+    "top": "If you destroy confidence in banks, you do something to the economy, he said.",
+    "right": true,
+    "top3": true,
+    "wer": 0
+   },
+   "history": {
+    "top": "If you destroy confidence in banks, you do something to the economy, he said.",
+    "right": true,
+    "top3": true,
+    "wer": 0,
+    "instant": true,
+    "score": 1
+   },
+   "ms": {
+    "transcribe": 16471,
+    "cold": 1870,
+    "history": null,
+    "recall": 4.9
+   }
+  },
+  {
+   "speaker": "M04",
+   "prompt": "but he always answers, \"Banana oil!\"",
+   "clip": "bench/torgo/M04/Session2/wav_headMic/0093.wav",
+   "seconds": 9.3,
+   "heard": "But he, I wouldn't have done, been in that way.",
+   "heardConfidence": 0.60768,
+   "whisper": {
+    "right": false,
+    "wer": 1.3333333333333333
+   },
+   "cold": {
+    "top": "He wouldn't have done it in that way.",
+    "right": false,
+    "top3": false,
+    "wer": 1.3333333333333333
+   },
+   "history": {
+    "top": "He wouldn't have done it in that way.",
+    "right": false,
+    "top3": false,
+    "wer": 1.3333333333333333,
+    "instant": false,
+    "score": null
+   },
+   "ms": {
+    "transcribe": 15549,
+    "cold": 3166,
+    "history": 2923,
+    "recall": 5.1
+   }
+  },
+  {
+   "speaker": "M04",
+   "prompt": "You wished to know all about my grandfather.",
+   "clip": "bench/torgo/M04/Session2/wav_headMic/0077.wav",
+   "seconds": 11.9,
+   "heard": "He wanted to know all about my grandfather.",
+   "heardConfidence": 0.6919250000000001,
+   "whisper": {
+    "right": false,
+    "wer": 0.25
+   },
+   "cold": {
+    "top": "He wanted to know all about my grandfather.",
+    "right": false,
+    "top3": false,
+    "wer": 0.25
+   },
+   "history": {
+    "top": "You wished to know all about my grandfather.",
+    "right": true,
+    "top3": true,
+    "wer": 0,
+    "instant": true,
+    "score": 0.896
+   },
+   "ms": {
+    "transcribe": 14370,
+    "cold": 2355,
+    "history": null,
+    "recall": 5
+   }
+  },
+  {
+   "speaker": "M04",
+   "prompt": "Don't ask me to carry an oily rag like that.",
+   "clip": "bench/torgo/M04/Session2/wav_headMic/0032.wav",
+   "seconds": 10.3,
+   "heard": "Don't ask me to tell you what he was saying, but that's it.",
+   "heardConfidence": 0.6408384615384617,
+   "whisper": {
+    "right": false,
+    "wer": 0.9
+   },
+   "cold": {
+    "top": "Don't ask me to tell you what he was saying, but that's it.",
+    "right": false,
+    "top3": false,
+    "wer": 0.9
+   },
+   "history": {
+    "top": "Don't ask me to tell you what he was saying, but that's it.",
+    "right": false,
+    "top3": false,
+    "wer": 0.9,
+    "instant": false,
+    "score": 0.51
+   },
+   "ms": {
+    "transcribe": 16311,
+    "cold": 1662,
+    "history": 1532,
+    "recall": 5
+   }
+  },
+  {
+   "speaker": "M04",
+   "prompt": "usually minus several buttons;",
+   "clip": "bench/torgo/M04/Session2/wav_headMic/0052.wav",
+   "seconds": 6.8,
+   "heard": "you need several button",
+   "heardConfidence": 0.27815,
+   "whisper": {
+    "right": false,
+    "wer": 0.75
+   },
+   "cold": {
+    "top": "You need several buttons.",
+    "right": false,
+    "top3": false,
+    "wer": 0.5
+   },
+   "history": {
+    "top": "You need several buttons.",
+    "right": false,
+    "top3": true,
+    "wer": 0.5,
+    "instant": false,
+    "score": 0.569
+   },
+   "ms": {
+    "transcribe": 36226,
+    "cold": 1715,
+    "history": 1634,
+    "recall": 5
+   }
+  },
+  {
+   "speaker": "M04",
+   "prompt": "A long, flowing beard clings to his chin,",
+   "clip": "bench/torgo/M04/Session2/wav_headMic/0048.wav",
+   "seconds": 14.1,
+   "heard": "A long flowing bill clinging to an engine.",
+   "heardConfidence": 0.5711375000000001,
+   "whisper": {
+    "right": false,
+    "wer": 0.5
+   },
+   "cold": {
+    "top": "A long flowing bill clinging to an engine.",
+    "right": false,
+    "top3": false,
+    "wer": 0.5
+   },
+   "history": {
+    "top": "A long, flowing beard clings to his chin.",
+    "right": true,
+    "top3": true,
+    "wer": 0,
+    "instant": false,
+    "score": 0.649
+   },
+   "ms": {
+    "transcribe": 14776,
+    "cold": 1777,
+    "history": 2644,
+    "recall": 4.4
+   }
+  },
+  {
+   "speaker": "M04",
+   "prompt": "I can read",
+   "clip": "bench/torgo/M04/Session1/wav_arrayMic/0054.wav",
+   "seconds": 4.5,
+   "heard": "I can't read.",
+   "heardConfidence": 0.6225333333333333,
+   "whisper": {
+    "right": false,
+    "wer": 0.3333333333333333
+   },
+   "cold": {
+    "top": "I can't breathe.",
+    "right": false,
+    "top3": false,
+    "wer": 0.6666666666666666
+   },
+   "history": {
+    "top": "I can read",
+    "right": true,
+    "top3": true,
+    "wer": 0,
+    "instant": true,
+    "score": 0.808
+   },
+   "ms": {
+    "transcribe": 13832,
+    "cold": 1520,
+    "history": null,
+    "recall": 3.3
+   }
+  },
+  {
+   "speaker": "M04",
+   "prompt": "The quick brown fox jumps over the lazy dog.",
+   "clip": "bench/torgo/M04/Session2/wav_headMic/0038.wav",
+   "seconds": 10.6,
+   "heard": "The good brown fox jumped over the lady dog.",
+   "heardConfidence": 0.6502888888888889,
+   "whisper": {
+    "right": false,
+    "wer": 0.3333333333333333
+   },
+   "cold": {
+    "top": "The quick brown fox jumped over the lazy dog.",
+    "right": false,
+    "top3": false,
+    "wer": 0.1111111111111111
+   },
+   "history": {
+    "top": "The quick brown fox jumps over the lazy dog.",
+    "right": true,
+    "top3": true,
+    "wer": 0,
+    "instant": true,
+    "score": 0.828
+   },
+   "ms": {
+    "transcribe": 14369,
+    "cold": 1513,
+    "history": null,
+    "recall": 4.8
+   }
+  },
+  {
+   "speaker": "M04",
+   "prompt": "I was conscious all the time.",
+   "clip": "bench/torgo/M04/Session2/wav_headMic/0156.wav",
+   "seconds": 7.5,
+   "heard": "I would continue all the time.",
+   "heardConfidence": 0.75555,
+   "whisper": {
+    "right": false,
+    "wer": 0.3333333333333333
+   },
+   "cold": {
+    "top": "I could continue all the time.",
+    "right": false,
+    "top3": false,
+    "wer": 0.3333333333333333
+   },
+   "history": {
+    "top": "I was conscious all the time.",
+    "right": true,
+    "top3": true,
+    "wer": 0,
+    "instant": false,
+    "score": 0.79
+   },
+   "ms": {
+    "transcribe": 15127,
+    "cold": 1461,
+    "history": 1534,
+    "recall": 3.9
+   }
+  },
+  {
+   "speaker": "M05",
+   "prompt": "Nobody really expects to evacuate.",
+   "clip": "bench/torgo/M05/Session2/wav_headMic/0314.wav",
+   "seconds": 8.5,
+   "heard": "Nobody really expects to evacuate.",
+   "heardConfidence": 0.9362999999999999,
+   "whisper": {
+    "right": true,
+    "wer": 0
+   },
+   "cold": {
+    "top": "Nobody really expects to evacuate.",
+    "right": true,
+    "top3": true,
+    "wer": 0
+   },
+   "history": {
+    "top": "Nobody really expects to evacuate.",
+    "right": true,
+    "top3": true,
+    "wer": 0,
+    "instant": true,
+    "score": 1
+   },
+   "ms": {
+    "transcribe": null,
+    "cold": null,
+    "history": null,
+    "recall": 2.6
+   }
+  },
+  {
+   "speaker": "M05",
+   "prompt": "Why yell or worry over silly items?",
+   "clip": "bench/torgo/M05/Session2/wav_headMic/0056.wav",
+   "seconds": 9.2,
+   "heard": "Royal O'Reilly Over Steady Items",
+   "heardConfidence": 0.48865,
+   "whisper": {
+    "right": false,
+    "wer": 0.7142857142857143
+   },
+   "cold": {
+    "top": "Really, I'm over steady items.",
+    "right": false,
+    "top3": false,
+    "wer": 0.7142857142857143
+   },
+   "history": {
+    "top": "Why yell or worry over silly items?",
+    "right": true,
+    "top3": true,
+    "wer": 0,
+    "instant": false,
+    "score": 0.647
+   },
+   "ms": {
+    "transcribe": null,
+    "cold": null,
+    "history": 1573,
+    "recall": 3.5
+   }
+  },
+  {
+   "speaker": "M05",
+   "prompt": "He further proposed grants of an unspecified sum for experimental hospitals.",
+   "clip": "bench/torgo/M05/Session2/wav_headMic/0146.wav",
+   "seconds": 19.2,
+   "heard": "He freely proposed grants for an unspecified sum for experimental hospitals.",
+   "heardConfidence": 0.9390999999999999,
+   "whisper": {
+    "right": false,
+    "wer": 0.18181818181818182
+   },
+   "cold": {
+    "top": "He freely proposed grants for an unspecified sum for experimental hospitals.",
+    "right": false,
+    "top3": false,
+    "wer": 0.18181818181818182
+   },
+   "history": {
+    "top": "He further proposed grants of an unspecified sum for experimental hospitals.",
+    "right": true,
+    "top3": true,
+    "wer": 0,
+    "instant": true,
+    "score": 0.911
+   },
+   "ms": {
+    "transcribe": null,
+    "cold": null,
+    "history": null,
+    "recall": 5.3
+   }
+  },
+  {
+   "speaker": "M05",
+   "prompt": "Mother sews yellow gingham aprons.",
+   "clip": "bench/torgo/M05/Session2/wav_headMic/0043.wav",
+   "seconds": 8.4,
+   "heard": "My soul's yellow gingham aprons.",
+   "heardConfidence": 0.63866,
+   "whisper": {
+    "right": false,
+    "wer": 0.4
+   },
+   "cold": {
+    "top": "I sold yellow gingham aprons.",
+    "right": false,
+    "top3": false,
+    "wer": 0.4
+   },
+   "history": {
+    "top": "Mother sews yellow gingham aprons.",
+    "right": true,
+    "top3": true,
+    "wer": 0,
+    "instant": true,
+    "score": 0.821
+   },
+   "ms": {
+    "transcribe": null,
+    "cold": null,
+    "history": null,
+    "recall": 2.6
+   }
+  }
+ ]
+}

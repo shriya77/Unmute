@@ -24,7 +24,10 @@
 //   --distractors N    extra sentences in each speaker's history (default 6)
 //   --speakers A,B     only these speakers (e.g. F03,M05)
 //   --min-words N      shortest sentence to use (default 3)
-//   --rpm N            max transcription requests per minute to deAPI (default 6)
+//   --rpm N            transcription requests per minute to deAPI (default 1, safe on
+//                      the free tier; it slows down further by itself if deAPI pushes back)
+//   --local            transcribe with Whisper large-v3 on this computer
+//                      (python scripts/whisper_server.py) instead of deAPI
 //   --dry-run          print the plan, call nothing
 
 import { createHash } from "node:crypto";
@@ -42,12 +45,13 @@ function arg(name: string, fallback: string): string {
 const PER_SPEAKER = Number(arg("per-speaker", "8"));
 const DISTRACTORS = Number(arg("distractors", "6"));
 const MIN_WORDS = Number(arg("min-words", "3"));
-const RPM = Number(arg("rpm", "6"));
+const RPM = Number(arg("rpm", "1"));
 const ONLY = arg("speakers", "")
   .split(",")
   .map((s) => s.trim().toUpperCase())
   .filter(Boolean);
 const DRY = process.argv.includes("--dry-run");
+const LOCAL = process.argv.includes("--local");
 
 const ROOT = process.cwd();
 const DATA = join(ROOT, "bench", "torgo");
@@ -56,10 +60,38 @@ const RESULTS = join(ROOT, "bench", "results");
 
 // ── Text scoring ────────────────────────────────────────────────
 
+const ONES = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"];
+const TENS = ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"];
+/** "93" → "ninety three", so a recognizer writing digits isn't scored as wrong. */
+function numberWords(n: number): string {
+  if (n < 20) return ONES[n];
+  if (n < 100) return TENS[Math.floor(n / 10)] + (n % 10 ? ` ${ONES[n % 10]}` : "");
+  if (n < 1000) return `${ONES[Math.floor(n / 100)]} hundred${n % 100 ? ` ${numberWords(n % 100)}` : ""}`;
+  return String(n);
+}
+
+/** Contractions count the same as their long forms: "he's" = "he is", "can't" = "cannot". */
+const CONTRACTIONS: [RegExp, string][] = [
+  [/\bcan't\b/g, "can not"],
+  [/\bcannot\b/g, "can not"],
+  [/\bwon't\b/g, "will not"],
+  [/n't\b/g, " not"],
+  [/'re\b/g, " are"],
+  [/'m\b/g, " am"],
+  [/'ll\b/g, " will"],
+  [/'ve\b/g, " have"],
+  [/'d\b/g, " would"],
+  [/\b(he|she|it|that|there|what|who|where|here)'s\b/g, "$1 is"],
+];
+
 export function norm(s: string): string {
-  return s
+  let t = s
+    .replace(/\d+/g, (d) => numberWords(Number(d)))
+    .replace(/-/g, " ")
     .toLowerCase()
-    .replace(/[’‘]/g, "'")
+    .replace(/[’‘]/g, "'");
+  for (const [re, long] of CONTRACTIONS) t = t.replace(re, long);
+  return t
     .replace(/[^a-z0-9' ]+/g, " ")
     .replace(/\s+/g, " ")
     .trim();
@@ -183,8 +215,14 @@ const load = <T>(name: string): Cache<T> => {
 const save = (name: string, data: unknown) => writeFileSync(join(CACHE, name), JSON.stringify(data, null, 1));
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
-/** deAPI's daily quota ran out: stop, keep what's cached, report what's done. */
+/** deAPI stopped accepting requests: stop, keep what's cached, report what's done. */
 class OutOfQuota extends Error {}
+
+/** First line of an error, without a whole HTML page. */
+const brief = (err: unknown) => {
+  const m = err instanceof Error ? err.message : String(err);
+  return /<!doctype|<html/i.test(m) ? `${m.slice(0, m.search(/<!doctype|<html/i)).trim()} (blocked page)` : m.split("\n")[0];
+};
 
 // ── Run ─────────────────────────────────────────────────────────
 
@@ -215,9 +253,14 @@ async function main(): Promise<void> {
   } catch {
     /* use the environment as-is */
   }
+  process.env.DEAPI_SLOW_POLL = "1"; // poll jobs gently: the free tier counts every request
+  if (LOCAL && !process.env.UNMUTE_LOCAL_WHISPER) process.env.UNMUTE_LOCAL_WHISPER = "1";
+  // Local and deAPI transcripts are cached separately, so results never mix.
+  const useLocal = !!process.env.UNMUTE_LOCAL_WHISPER && process.env.UNMUTE_LOCAL_WHISPER !== "0";
+  const cacheKey = (wav: string) => (useLocal ? `local:${relative(ROOT, wav)}` : relative(ROOT, wav));
   // Imported after the environment is loaded: these read it at import time.
   const { transcribe, deapiConfigured, DeapiError } = await import("../lib/server/deapi");
-  const { reconstruct, geminiConfigured } = await import("../lib/server/gemini");
+  const { reconstruct, geminiConfigured, PROMPT_VERSION } = await import("../lib/server/gemini");
   const { addLearned, isConfident, offerRecalled, recall, sameSentence } = await import("../lib/recall");
 
   const clips = scan(DATA);
@@ -229,44 +272,60 @@ async function main(): Promise<void> {
   const nTranscribe = plans.reduce((a, p) => a + p.pairs.length * 2 + p.distractors.length, 0);
   const nTests = plans.reduce((a, p) => a + p.pairs.length, 0);
   const tCache = load<Transcript>("transcripts.json");
-  const cached = plans.flatMap((p) => [...p.pairs.flatMap((x) => [x.first, x.second]), ...p.distractors]).filter((c) => tCache[relative(ROOT, c.wav)]).length;
+  const cached = plans.flatMap((p) => [...p.pairs.flatMap((x) => [x.first, x.second]), ...p.distractors]).filter((c) => tCache[cacheKey(c.wav)]).length;
 
   console.log(`TORGO: ${clips.length} usable recordings of sentences (${MIN_WORDS}+ words).`);
   for (const p of plans) console.log(`  ${p.speaker}: ${p.pairs.length} sentences said twice, ${p.distractors.length} distractors`);
   console.log(`\nPlan: ${nTests} test sentences. ${nTranscribe} transcriptions (${cached} cached), up to ${nTests * 3} Gemini calls.`);
-  console.log(`Pacing deAPI at ${RPM} transcriptions per minute: about ${Math.ceil((nTranscribe - cached) / RPM)} minutes.\n`);
+  console.log(
+    useLocal
+      ? `Transcribing with local Whisper (${process.env.UNMUTE_LOCAL_WHISPER === "1" ? "http://127.0.0.1:8765" : process.env.UNMUTE_LOCAL_WHISPER}).\n`
+      : `Pacing deAPI at ${RPM} transcriptions per minute: about ${Math.ceil((nTranscribe - cached) / RPM)} minutes.\n`,
+  );
   if (DRY) return;
-  if (!deapiConfigured() || !geminiConfigured()) {
-    console.error("Needs DEAPI_API_KEY and GEMINI_API_KEY in .env.local (and UNMUTE_MOCK unset).");
+  if ((!useLocal && !deapiConfigured()) || !geminiConfigured()) {
+    console.error(`Needs ${useLocal ? "" : "DEAPI_API_KEY and "}GEMINI_API_KEY in .env.local (and UNMUTE_MOCK unset).`);
     process.exit(1);
   }
   mkdirSync(CACHE, { recursive: true });
   mkdirSync(RESULTS, { recursive: true });
 
   let lastCall = 0;
+  let gap = useLocal ? 0 : 60_000 / RPM; // grows when deAPI pushes back
+  let firewallStreak = 0;
   const heardOf = async (c: Clip): Promise<{ t: Transcript; ms: number | null }> => {
-    const key = relative(ROOT, c.wav);
+    const key = cacheKey(c.wav);
     if (tCache[key]) return { t: tCache[key], ms: null };
     for (let attempt = 0; ; attempt++) {
-      const wait = lastCall + 60_000 / RPM - Date.now();
+      const wait = lastCall + gap - Date.now();
       if (wait > 0) await sleep(wait);
       lastCall = Date.now();
       try {
         const started = Date.now();
         const t = await transcribe(new Blob([readFileSync(c.wav)], { type: "audio/wav" }), `${c.id}.wav`);
         tCache[key] = t;
+        firewallStreak = 0;
         save("transcripts.json", tCache);
         return { t, ms: Date.now() - started };
       } catch (err) {
         if (err instanceof DeapiError && err.status === 429) {
-          // A long wait (or repeated refusals) means the daily cap, not the per-minute one.
-          if ((err.retryAfter ?? 0) > 120 || attempt >= 5) {
-            throw new OutOfQuota("deAPI's free-tier limit for today is used up. Everything done so far is cached: run the same command again later and it picks up where it stopped.");
+          // Repeated refusals mean a longer cap (hourly or daily), not the per-minute one.
+          if ((err.retryAfter ?? 0) > 300 || attempt >= 4) {
+            throw new OutOfQuota("deAPI keeps refusing requests, so this looks like the free tier's longer-term cap. Everything done so far is cached: run the same command again later (an hour, or tomorrow) and it picks up where it stopped.");
           }
-          const s = Math.max(err.retryAfter ?? 0, 20) + 2;
-          console.log(`    deAPI rate limit, waiting ${s}s`);
+          gap = Math.min(gap * 2, 180_000);
+          const s = Math.max(err.retryAfter ?? 0, 30) + 5;
+          console.log(`    deAPI rate limit: waiting ${s}s, then slowing to 1 request every ${Math.round(gap / 1000)}s`);
           await sleep(s * 1000);
           continue;
+        }
+        if (err instanceof DeapiError && err.status === 403) {
+          // One refused clip is usually that file's bytes tripping the firewall: skip it.
+          // Two in a row means the connection itself is blocked: stop.
+          if (++firewallStreak >= 2) {
+            throw new OutOfQuota(`${err.message}\nEverything done so far is cached: run the same command again once deAPI answers (check with: npm run deapi:check).`);
+          }
+          throw err;
         }
         throw err;
       }
@@ -275,7 +334,7 @@ async function main(): Promise<void> {
 
   const rCache = load<Reconstruction>("reconstructions.json");
   const think = async (req: ReconstructRequest): Promise<{ r: Reconstruction; ms: number | null }> => {
-    const key = createHash("sha1").update(JSON.stringify(req)).digest("hex");
+    const key = createHash("sha1").update(JSON.stringify({ v: PROMPT_VERSION, req })).digest("hex");
     if (rCache[key]) return { r: rCache[key], ms: null };
     for (let attempt = 0; ; attempt++) {
       try {
@@ -307,7 +366,7 @@ async function main(): Promise<void> {
           console.log(`[${p.speaker} history ${i + 1}/${history.length}] "${c.prompt}" heard as "${t.text}"`);
         } catch (err) {
           if (err instanceof OutOfQuota) throw err;
-          console.log(`[${p.speaker} history ${i + 1}/${history.length}] skipped: ${err instanceof Error ? err.message : err}`);
+          console.log(`[${p.speaker} history ${i + 1}/${history.length}] skipped: ${brief(err)}`);
         }
       }
 
@@ -319,7 +378,7 @@ async function main(): Promise<void> {
           ({ t: heard, ms: tMs } = await heardOf(c));
         } catch (err) {
           if (err instanceof OutOfQuota) throw err;
-          console.log(`${tag} skipped: ${err instanceof Error ? err.message : err}`);
+          console.log(`${tag} skipped: ${brief(err)}`);
           continue;
         }
         const row: Row = {
@@ -412,7 +471,7 @@ async function main(): Promise<void> {
   const md = [
     `# Unmute on real dysarthric speech`,
     ``,
-    `${both.length} sentences from ${speakers.length} speakers with dysarthria in the TORGO database (${speakers.join(", ")}). Each sentence had been recorded once before; that earlier recording is the history. ${new Date().toISOString().slice(0, 10)}.`,
+    `${both.length} sentences from ${speakers.length} speakers with dysarthria in the TORGO database (${speakers.join(", ")}). Each sentence had been recorded once before; that earlier recording is the history. Transcription: ${useLocal ? "Whisper large-v3 run locally (faster-whisper), the model deAPI serves" : "deAPI WhisperLargeV3"}. ${new Date().toISOString().slice(0, 10)}.`,
     ``,
     `| | Exactly right | Right in the top 3 | Word error rate |`,
     `| --- | --- | --- | --- |`,
@@ -420,7 +479,7 @@ async function main(): Promise<void> {
     line("Unmute, first time", both.map((r) => r.cold!), true),
     line("Unmute, said once before", both.map((r) => r.history!), true),
     ``,
-    ...(stopped ? [`*Partial run: deAPI's daily limit ran out partway. Re-run the same command to finish.*`, ``] : []),
+    ...(stopped ? [`*Partial run: deAPI stopped accepting requests partway. Re-run the same command later to finish.*`, ``] : []),
     `Instant recall fired on ${instant.length} of ${both.length} sentences (${pct(instant.length, both.length)}), and was right ${instant.filter((r) => r.history?.right).length} of ${instant.length} times. Those skip the language model and play from saved audio.`,
     ``,
     `Median time: transcription ${ms(both.map((r) => r.ms.transcribe))}, Gemini ${ms(both.map((r) => r.ms.cold))}, instant recall ${median(both.map((r) => r.ms.recall))?.toFixed(1) ?? "—"} ms.`,

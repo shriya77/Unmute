@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { deapiConfigured, designVoice } from "@/lib/server/deapi";
+import { screenVoiceDescription } from "@/lib/server/safety";
 import { errorResponse } from "@/lib/server/errors";
 import { guard } from "@/lib/server/ratelimit";
 
@@ -23,6 +24,7 @@ export async function POST(req: Request) {
     if (!deapiConfigured()) {
       return NextResponse.json({ error: "Designing a voice needs a deAPI key. Add DEAPI_API_KEY to .env.local." }, { status: 503 });
     }
+    await screenVoiceDescription(description);
     const { audio, contentType } = await designVoice({ description, text });
     return new NextResponse(audio, { status: 200, headers: { "Content-Type": contentType, "Cache-Control": "no-store" } });
   } catch (err) {

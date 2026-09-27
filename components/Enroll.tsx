@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { MicError, playBlob, prepareVoiceSample, startRecording, type Playback, type Recording, type VoiceSample } from "@/lib/client/audio";
-import { ApiFailure, designVoice, transcribeAudio } from "@/lib/client/api";
+import { ApiFailure, designVoice, sampleScript } from "@/lib/client/api";
 import type { VoiceProfile } from "@/lib/client/store";
 import { MicButton } from "./MicButton";
 import { WaveThumb } from "./WaveThumb";
@@ -43,6 +43,8 @@ export function Enroll({ onDone, onCancel, demo }: Props) {
   const [elapsed, setElapsed] = useState(0);
   const [playing, setPlaying] = useState<Playback | null>(null);
   const [over, setOver] = useState(false);
+  // Cloning a voice from a file needs the speaker's say-so.
+  const [ownVoice, setOwnVoice] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
 
   const playingRef = useRef<Playback | null>(null);
@@ -75,28 +77,20 @@ export function Enroll({ onDone, onCancel, demo }: Props) {
     setStep({ k: "processing", label: "Finding the clearest part…" });
     try {
       const sample = await prepareVoiceSample(await rec.stop());
-      setStep({ k: "preview", sample, source: "recorded", refText: PASSAGE });
+      setStep({ k: "preview", sample, source: "recorded", refText: await scriptFor(sample) });
     } catch (err) {
       setStep({ k: "error", message: err instanceof MicError ? err.message : "That recording didn't work.", back: "record" });
     }
   };
 
   const takeFile = async (file: File) => {
+    setOwnVoice(false);
     setStep({ k: "processing", label: "Finding the clearest part…" });
     try {
       const sample = await prepareVoiceSample(file);
-      let refText = "";
       // Knowing what is said in the sample improves cloning. For an older
-      // recording we don't know, so transcribe it and keep the text only if
-      // the recognizer was confident.
-      if (!demo) {
-        try {
-          const t = await transcribeAudio(sample.wav);
-          if (t.confidence === null || t.confidence >= 0.75) refText = t.text;
-        } catch {
-          /* optional */
-        }
-      }
+      // recording we don't know, so transcribe it.
+      const refText = demo ? "" : await sampleScript(sample.wav);
       setStep({ k: "preview", sample, source: "uploaded", refText });
     } catch (err) {
       setStep({ k: "error", message: err instanceof MicError ? err.message : "Couldn't use that file.", back: "upload" });
@@ -107,12 +101,18 @@ export function Enroll({ onDone, onCancel, demo }: Props) {
     setStep({ k: "design", description, busy: true });
     try {
       const sample = await prepareVoiceSample(await designVoice(description, PASSAGE));
-      setStep({ k: "preview", sample, source: "designed", refText: PASSAGE, description });
+      setStep({ k: "preview", sample, source: "designed", refText: await scriptFor(sample), description });
     } catch (err) {
       const message = err instanceof ApiFailure || err instanceof MicError ? err.message : "Couldn't create that voice. Try again.";
       setStep({ k: "design", description, busy: false, error: message });
     }
   };
+
+  // The passage is the script, unless the reading ran long and was cut: then the
+  // passage no longer matches the audio, and a mismatched script makes the clone
+  // speak the missing words ("…many beautiful colors, yes."). Use what's
+  // actually in the kept audio instead.
+  const scriptFor = async (sample: VoiceSample) => (!sample.cut ? PASSAGE : demo ? "" : sampleScript(sample.wav));
 
   const togglePreview = (sample: VoiceSample) => {
     if (playing) {
@@ -135,6 +135,7 @@ export function Enroll({ onDone, onCancel, demo }: Props) {
       source: s.source,
       description: s.description,
       createdAt: Date.now(),
+      scriptChecked: true,
     });
   };
 
@@ -268,7 +269,7 @@ export function Enroll({ onDone, onCancel, demo }: Props) {
                 <UploadIcon />
               </span>
               <strong>Drop a recording here, or choose a file</strong>
-              <span className="subtle">Audio or video: MP3, M4A, WAV, MP4 or MOV. At least 6 seconds of speech. We&rsquo;ll pick out the clearest part.</span>
+              <span className="subtle">Audio or video: MP3, M4A, WAV, MP4 or MOV. At least 6 seconds of speech. We&rsquo;ll pick out the clearest part. Only use a recording of your own voice.</span>
               <input
                 ref={fileRef}
                 type="file"
@@ -392,8 +393,14 @@ export function Enroll({ onDone, onCancel, demo }: Props) {
               </div>
               <span className="sample__len">{step.sample.seconds.toFixed(1)} s</span>
             </div>
+            {step.source === "uploaded" && (
+              <label className="consent">
+                <input type="checkbox" checked={ownVoice} onChange={(e) => setOwnVoice(e.target.checked)} />
+                <span>This recording is of my own voice. Unmute will speak in it, so it must not be anyone else&rsquo;s.</span>
+              </label>
+            )}
             <div className="actions">
-              <button type="button" className="btn btn--primary" onClick={() => accept(step)}>
+              <button type="button" className="btn btn--primary" disabled={step.source === "uploaded" && !ownVoice} onClick={() => accept(step)}>
                 <CheckIcon /> Use this voice
               </button>
               <button

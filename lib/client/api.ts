@@ -1,10 +1,12 @@
-import type { ApiError, Correction, Reconstruction, ServiceStatus, Transcript } from "../types";
+import type { ApiError, Correction, Reconstruction, ServiceStatus, Transcript, Turn } from "../types";
 import type { VoiceProfile } from "./store";
 
 export class ApiFailure extends Error {
   constructor(
     message: string,
     public retryAfter?: number,
+    /** Refused by the safety check: trying again won't help. */
+    public blocked = false,
   ) {
     super(message);
   }
@@ -17,7 +19,7 @@ async function fail(res: Response): Promise<never> {
   } catch {
     /* not JSON */
   }
-  throw new ApiFailure(body.error || `Something went wrong (${res.status}).`, body.retryAfter);
+  throw new ApiFailure(body.error || `Something went wrong (${res.status}).`, body.retryAfter, body.blocked === true);
 }
 
 async function json<T>(res: Response): Promise<T> {
@@ -42,6 +44,7 @@ export async function reconstructSentence(input: {
   corrections?: Correction[];
   vocabulary?: string[];
   likely?: string[];
+  partner?: string[];
 }): Promise<Reconstruction> {
   return json(
     await fetch("/api/reconstruct", {
@@ -50,6 +53,32 @@ export async function reconstructSentence(input: {
       body: JSON.stringify(input),
     }),
   );
+}
+
+/** Three likely replies to what the other person just said. */
+export async function suggestReplies(input: { partner: string; recent?: Turn[]; topic?: string; vocabulary?: string[] }): Promise<string[]> {
+  const { replies } = await json<{ replies: string[] }>(
+    await fetch("/api/replies", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(input),
+    }),
+  );
+  return replies;
+}
+
+/**
+ * What is said in a voice sample, for cloning. Kept only if the recognizer was
+ * confident: a wrong script is worse than none, since the model will say
+ * whatever the script claims is in the audio.
+ */
+export async function sampleScript(wav: Blob): Promise<string> {
+  try {
+    const t = await transcribeAudio(wav);
+    return t.confidence === null || t.confidence >= 0.75 ? t.text : "";
+  } catch {
+    return "";
+  }
 }
 
 /** Audio in the person's voice, or `null` in demo mode (use the browser voice). */
@@ -76,8 +105,9 @@ export async function designVoice(description: string, text: string): Promise<Bl
 }
 
 /** Start a lip-synced video message. Returns the job id to poll. */
-export async function startVideo(input: { audio: Blob; image: Blob; seconds: number; width: number; height: number }): Promise<string> {
+export async function startVideo(input: { text: string; audio: Blob; image: Blob; seconds: number; width: number; height: number }): Promise<string> {
   const form = new FormData();
+  form.append("text", input.text);
   form.append("audio", input.audio, "speech.mp3");
   form.append("image", input.image, "face.jpg");
   form.append("seconds", String(input.seconds));
@@ -85,6 +115,13 @@ export async function startVideo(input: { audio: Blob; image: Blob; seconds: num
   form.append("height", String(input.height));
   const { id } = await json<{ id: string }>(await fetch("/api/video", { method: "POST", body: form }));
   return id;
+}
+
+/** Safety check for a photo before it's saved for video messages. Throws ApiFailure (blocked) if refused. */
+export async function checkPhoto(image: Blob): Promise<void> {
+  const form = new FormData();
+  form.append("image", image, "face.jpg");
+  await json(await fetch("/api/check-photo", { method: "POST", body: form }));
 }
 
 export interface VideoProgress {

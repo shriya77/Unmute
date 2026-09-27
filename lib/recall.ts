@@ -9,7 +9,7 @@
 //
 // Pure functions only, so it's easy to test.
 
-import type { Reconstruction } from "./types";
+import type { Reconstruction, Transcript } from "./types";
 
 export interface Learned {
   /** The sentence the person confirmed. */
@@ -207,4 +207,56 @@ export function offerRecalled(result: Reconstruction, match: RecallMatch | undef
   if (!match || match.score < 0.7 || result.candidates.some((c) => sameSentence(c.text, match.meant))) return result;
   const [first, ...rest] = result.candidates;
   return { ...result, candidates: [first, { text: match.meant, uncertain: [] }, ...rest].slice(0, 3) };
+}
+
+const FILLER_WORDS = /^(um+|uh+|uhm|erm?|ah+|hmm+|mm+)[,.!?]*$/i;
+
+/**
+ * The transcript as a sentence to offer: fillers, cut-off fragments ("w-") and
+ * immediate repeats removed, original spelling and capitals kept.
+ */
+export function tidyTranscript(text: string): string {
+  const out: string[] = [];
+  for (const raw of text.trim().split(/\s+/)) {
+    if (!raw || FILLER_WORDS.test(raw) || /^[a-z]+-$/i.test(raw)) continue;
+    const bare = raw.toLowerCase().replace(/[^a-z0-9']/g, "");
+    const prev = out.length ? out[out.length - 1].toLowerCase().replace(/[^a-z0-9']/g, "") : null;
+    if (bare && bare === prev) continue;
+    out.push(raw);
+  }
+  let t = out.join(" ").replace(/^[,.;:\s]+/, "");
+  if (!t) return "";
+  t = t.charAt(0).toUpperCase() + t.slice(1);
+  if (!/[.!?]$/.test(t)) t = t.replace(/[,;:]$/, "") + ".";
+  return t;
+}
+
+/** Recognizer confidence at or above which its transcript is trusted over the model's rewrite. */
+export const TRUST_TRANSCRIPT = 0.85;
+/** Below this, the transcript is too garbled to be worth offering as a choice. */
+export const OFFER_TRANSCRIPT = 0.6;
+
+/**
+ * Keep the language model honest about what was actually heard. On real
+ * dysarthric speech the model sometimes "fixes" a transcript that was already
+ * right (dropping a word it took for a stutter, or inventing one), and never
+ * offered the original as an alternative. So:
+ * - a high-confidence transcript goes first;
+ * - a middling one is always among the three choices;
+ * - a low-confidence one is left to the model.
+ */
+export function anchorTranscript(result: Reconstruction, heard: Transcript): Reconstruction {
+  const tidy = tidyTranscript(heard.text);
+  if (!tidy) return result;
+  const conf = heard.confidence;
+  const cands = result.candidates;
+  const at = cands.findIndex((c) => sameSentence(c.text, tidy));
+  const mine = { text: tidy, uncertain: [] as string[] };
+
+  if (conf !== null && conf >= TRUST_TRANSCRIPT) {
+    const rest = cands.filter((_, i) => i !== at);
+    return { ...result, candidates: [at >= 0 ? cands[at] : mine, ...rest].slice(0, 3) };
+  }
+  if (at >= 0 || (conf !== null && conf < OFFER_TRANSCRIPT)) return result;
+  return { ...result, candidates: [...cands.slice(0, 2), mine] };
 }

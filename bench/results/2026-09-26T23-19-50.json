@@ -1,0 +1,425 @@
+{
+ "options": {
+  "PER_SPEAKER": 4,
+  "DISTRACTORS": 3,
+  "MIN_WORDS": 3
+ },
+ "rows": [
+  {
+   "speaker": "F01",
+   "prompt": "yet he still thinks as swiftly as ever.",
+   "clip": "bench/torgo/F01/Session1/wav_headMic/0105.wav",
+   "seconds": 4.8,
+   "heard": "Yeah, he's killed in his life for your armor.",
+   "heardConfidence": 0.4134777777777778,
+   "whisper": {
+    "right": false,
+    "wer": 1.125
+   },
+   "cold": {
+    "top": "Yeah, he's called in his life for your armor.",
+    "right": false,
+    "top3": false,
+    "wer": 1.125
+   },
+   "history": {
+    "top": "Yeah, he's skilled in his life for your armor.",
+    "right": false,
+    "top3": false,
+    "wer": 1.125,
+    "instant": false,
+    "score": null
+   },
+   "ms": {
+    "transcribe": 14926,
+    "cold": 25195,
+    "history": 23037,
+    "recall": 4.2
+   }
+  },
+  {
+   "speaker": "F01",
+   "prompt": "The quick brown fox jumps over the lazy dog.",
+   "clip": "bench/torgo/F01/Session1/wav_headMic/0031.wav",
+   "seconds": 4.6,
+   "heard": "The quick metal fuck comes over the lady knock.",
+   "heardConfidence": 0.5940666666666667,
+   "whisper": {
+    "right": false,
+    "wer": 0.5555555555555556
+   },
+   "cold": {
+    "top": "The quick brown fox jumps over the lazy dog.",
+    "right": true,
+    "top3": true,
+    "wer": 0
+   },
+   "history": {
+    "top": "The quick brown fox jumps over the lazy dog.",
+    "right": true,
+    "top3": true,
+    "wer": 0,
+    "instant": false,
+    "score": 0.619
+   },
+   "ms": {
+    "transcribe": 14530,
+    "cold": 3489,
+    "history": 13225,
+    "recall": 1.8
+   }
+  },
+  {
+   "speaker": "F01",
+   "prompt": "but he always answers, Banana oil!",
+   "clip": "bench/torgo/F01/Session1/wav_headMic/0028.wav",
+   "seconds": 3.6,
+   "heard": "But you're all right and you're all right, all right.",
+   "heardConfidence": 0.42508,
+   "whisper": {
+    "right": false,
+    "wer": 1.5
+   },
+   "cold": {
+    "top": "But you're all right.",
+    "right": false,
+    "top3": false,
+    "wer": 0.8333333333333334
+   },
+   "history": {
+    "top": "But you're all right.",
+    "right": false,
+    "top3": false,
+    "wer": 0.8333333333333334,
+    "instant": false,
+    "score": null
+   },
+   "ms": {
+    "transcribe": 15924,
+    "cold": 8412,
+    "history": 29365,
+    "recall": 1.1
+   }
+  },
+  {
+   "speaker": "F03",
+   "prompt": "If you destroy confidence in banks, you do something to the economy, he said.",
+   "clip": "bench/torgo/F03/Session2/wav_headMic/0007.wav",
+   "seconds": 9.3,
+   "heard": "If you destroy confidence in banks, you do something to the economy, he said.",
+   "heardConfidence": 0.8972357142857144,
+   "whisper": {
+    "right": true,
+    "wer": 0
+   },
+   "cold": {
+    "top": "If you destroy confidence in banks, you do something to the economy, he said.",
+    "right": true,
+    "top3": true,
+    "wer": 0
+   },
+   "history": {
+    "top": "If you destroy confidence in banks, you do something to the economy, he said.",
+    "right": true,
+    "top3": true,
+    "wer": 0,
+    "instant": true,
+    "score": 1
+   },
+   "ms": {
+    "transcribe": 17131,
+    "cold": 14402,
+    "history": null,
+    "recall": 2.4
+   }
+  },
+  {
+   "speaker": "F03",
+   "prompt": "Nobody really expects to evacuate.",
+   "clip": "bench/torgo/F03/Session3/wav_headMic/0123.wav",
+   "seconds": 5.1,
+   "heard": "Nobody really expects to evacuate.",
+   "heardConfidence": 0.91914,
+   "whisper": {
+    "right": true,
+    "wer": 0
+   },
+   "cold": {
+    "top": "Nobody really expects to evacuate.",
+    "right": true,
+    "top3": true,
+    "wer": 0
+   },
+   "history": {
+    "top": "Nobody really expects to evacuate.",
+    "right": true,
+    "top3": true,
+    "wer": 0,
+    "instant": true,
+    "score": 1
+   },
+   "ms": {
+    "transcribe": 14918,
+    "cold": 2980,
+    "history": null,
+    "recall": 0.9
+   }
+  },
+  {
+   "speaker": "F03",
+   "prompt": "Some hotels are available nearby.",
+   "clip": "bench/torgo/F03/Session3/wav_headMic/0063.wav",
+   "seconds": 2.8,
+   "heard": "Some hotels are a little nearby.",
+   "heardConfidence": 0.73625,
+   "whisper": {
+    "right": false,
+    "wer": 0.4
+   },
+   "cold": {
+    "top": "Some hotels are available nearby.",
+    "right": true,
+    "top3": true,
+    "wer": 0
+   },
+   "history": {
+    "top": "Some hotels are available nearby.",
+    "right": true,
+    "top3": true,
+    "wer": 0,
+    "instant": true,
+    "score": 0.845
+   },
+   "ms": {
+    "transcribe": 15248,
+    "cold": 2902,
+    "history": null,
+    "recall": 1.8
+   }
+  },
+  {
+   "speaker": "F03",
+   "prompt": "The dolphins swam around our boat.",
+   "clip": "bench/torgo/F03/Session2/wav_headMic/0131.wav",
+   "seconds": 6.4,
+   "heard": "The dolphins swam around our boat.",
+   "heardConfidence": 0.9170666666666666,
+   "whisper": {
+    "right": true,
+    "wer": 0
+   },
+   "cold": {
+    "top": "The dolphins swam around our boat.",
+    "right": true,
+    "top3": true,
+    "wer": 0
+   },
+   "history": {
+    "top": "The dolphins swam around our boat.",
+    "right": true,
+    "top3": true,
+    "wer": 0,
+    "instant": true,
+    "score": 1
+   },
+   "ms": {
+    "transcribe": 15005,
+    "cold": 1148,
+    "history": null,
+    "recall": 1
+   }
+  },
+  {
+   "speaker": "M02",
+   "prompt": "The job provides many benefits.",
+   "clip": "bench/torgo/M02/Session2/wav_headMic/0213.wav",
+   "seconds": 7.9,
+   "heard": "The drive provides many benefits.",
+   "heardConfidence": 0.8759,
+   "whisper": {
+    "right": false,
+    "wer": 0.2
+   },
+   "cold": {
+    "top": "The SSD drive provides many benefits.",
+    "right": false,
+    "top3": false,
+    "wer": 0.4
+   },
+   "history": {
+    "top": "The job provides many benefits.",
+    "right": true,
+    "top3": true,
+    "wer": 0,
+    "instant": true,
+    "score": 0.815
+   },
+   "ms": {
+    "transcribe": 14559,
+    "cold": 2146,
+    "history": null,
+    "recall": 2.1
+   }
+  },
+  {
+   "speaker": "M02",
+   "prompt": "I can read",
+   "clip": "bench/torgo/M02/Session1/wav_headMic/0103.wav",
+   "seconds": 5.2,
+   "heard": "I can read.",
+   "heardConfidence": 0.9229666666666666,
+   "whisper": {
+    "right": true,
+    "wer": 0
+   },
+   "cold": {
+    "top": "I can read.",
+    "right": true,
+    "top3": true,
+    "wer": 0
+   },
+   "history": {
+    "top": "I can read",
+    "right": true,
+    "top3": true,
+    "wer": 0,
+    "instant": true,
+    "score": 1
+   },
+   "ms": {
+    "transcribe": 14171,
+    "cold": 2825,
+    "history": null,
+    "recall": 0.5
+   }
+  },
+  {
+   "speaker": "M05",
+   "prompt": "Nobody really expects to evacuate.",
+   "clip": "bench/torgo/M05/Session2/wav_headMic/0314.wav",
+   "seconds": 8.5,
+   "heard": "Nobody really expects to evacuate.",
+   "heardConfidence": 0.9362999999999999,
+   "whisper": {
+    "right": true,
+    "wer": 0
+   },
+   "cold": {
+    "top": "Nobody really expects to evacuate.",
+    "right": true,
+    "top3": true,
+    "wer": 0
+   },
+   "history": {
+    "top": "Nobody really expects to evacuate.",
+    "right": true,
+    "top3": true,
+    "wer": 0,
+    "instant": true,
+    "score": 1
+   },
+   "ms": {
+    "transcribe": 14615,
+    "cold": 1521,
+    "history": null,
+    "recall": 2.7
+   }
+  },
+  {
+   "speaker": "M05",
+   "prompt": "Why yell or worry over silly items?",
+   "clip": "bench/torgo/M05/Session2/wav_headMic/0056.wav",
+   "seconds": 9.2,
+   "heard": "Royal O'Reilly Over Steady Items",
+   "heardConfidence": 0.48865,
+   "whisper": {
+    "right": false,
+    "wer": 0.7142857142857143
+   },
+   "cold": {
+    "top": "Really, I'm over steady items.",
+    "right": false,
+    "top3": false,
+    "wer": 0.7142857142857143
+   },
+   "history": {
+    "top": "Why yell or worry over silly items?",
+    "right": true,
+    "top3": true,
+    "wer": 0,
+    "instant": false,
+    "score": 0.647
+   },
+   "ms": {
+    "transcribe": 15311,
+    "cold": 2430,
+    "history": 1862,
+    "recall": 2.5
+   }
+  },
+  {
+   "speaker": "M05",
+   "prompt": "He further proposed grants of an unspecified sum for experimental hospitals.",
+   "clip": "bench/torgo/M05/Session2/wav_headMic/0146.wav",
+   "seconds": 19.2,
+   "heard": "He freely proposed grants for an unspecified sum for experimental hospitals.",
+   "heardConfidence": 0.9390999999999999,
+   "whisper": {
+    "right": false,
+    "wer": 0.18181818181818182
+   },
+   "cold": {
+    "top": "He freely proposed grants for an unspecified sum for experimental hospitals.",
+    "right": false,
+    "top3": false,
+    "wer": 0.18181818181818182
+   },
+   "history": {
+    "top": "He further proposed grants of an unspecified sum for experimental hospitals.",
+    "right": true,
+    "top3": true,
+    "wer": 0,
+    "instant": true,
+    "score": 0.911
+   },
+   "ms": {
+    "transcribe": 16328,
+    "cold": 4681,
+    "history": null,
+    "recall": 2.2
+   }
+  },
+  {
+   "speaker": "M05",
+   "prompt": "Mother sews yellow gingham aprons.",
+   "clip": "bench/torgo/M05/Session2/wav_headMic/0043.wav",
+   "seconds": 8.4,
+   "heard": "My soul's yellow gingham aprons.",
+   "heardConfidence": 0.63866,
+   "whisper": {
+    "right": false,
+    "wer": 0.4
+   },
+   "cold": {
+    "top": "I sold yellow gingham aprons.",
+    "right": false,
+    "top3": false,
+    "wer": 0.4
+   },
+   "history": {
+    "top": "Mother sews yellow gingham aprons.",
+    "right": true,
+    "top3": true,
+    "wer": 0,
+    "instant": true,
+    "score": 0.821
+   },
+   "ms": {
+    "transcribe": 15274,
+    "cold": 4285,
+    "history": null,
+    "recall": 1.9
+   }
+  }
+ ]
+}

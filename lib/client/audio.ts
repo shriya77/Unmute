@@ -220,19 +220,28 @@ export interface VoiceSample {
   seconds: number;
   /** Downsampled peaks for drawing a thumbnail waveform. */
   peaks: number[];
+  /** True if speech was cut to fit, so a known script no longer matches the audio. */
+  cut: boolean;
 }
 
 /**
- * A voice-cloning reference: the clearest ~12 s of speech, 24 kHz mono WAV.
+ * Longest reference we keep. The cloning model accepts 15 s; the server adds
+ * 0.6 s of trailing silence, so stop a little short of that.
+ */
+export const MAX_SAMPLE_SECONDS = 14.4;
+
+/**
+ * A voice-cloning reference: the clearest ~14 s of speech, 24 kHz mono WAV.
  * The clone model accepts 5–15 s (per GET /models); longer samples clone better.
  */
 export async function prepareVoiceSample(blob: Blob): Promise<VoiceSample> {
   const rate = 24000;
   let s = trimSilence(await decodeMono(blob, rate), rate);
   if (s.length < rate * 5.5) throw new MicError("That's a bit short. We need about 6 seconds of speech or more. Try reading the whole passage.");
-  if (s.length > rate * 12) s = loudestWindow(s, rate, 12);
+  const cut = s.length > rate * MAX_SAMPLE_SECONDS;
+  if (cut) s = loudestWindow(s, rate, MAX_SAMPLE_SECONDS);
   s = normalizePeak(s);
-  return { wav: encodeWav(s, rate), seconds: s.length / rate, peaks: peaksOf(s, 72) };
+  return { wav: encodeWav(s, rate), seconds: s.length / rate, peaks: peaksOf(s, 72), cut };
 }
 
 export function peaksOf(s: Float32Array, bars: number): number[] {

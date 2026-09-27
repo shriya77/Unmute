@@ -5,11 +5,27 @@ import Link from "next/link";
 import { Header } from "@/components/Header";
 import { Enroll } from "@/components/Enroll";
 import { Studio, type Lamp } from "@/components/Studio";
+import { resetTour } from "@/components/Tour";
 import { LockIcon } from "@/components/icons";
-import { fetchStatus } from "@/lib/client/api";
-import { clearClarity, clearCorrections, clearLearned, forgetFace, forgetVoice, loadCorrections, loadLearned, loadVoice, saveVoice, type VoiceProfile } from "@/lib/client/store";
+import { fetchStatus, sampleScript } from "@/lib/client/api";
+import { clearClarity, clearCorrections, clearLearned, forgetFace, forgetVoice, loadCorrections, loadLearned, loadVoice, needsScriptRepair, saveVoice, type VoiceProfile } from "@/lib/client/store";
 import type { Learned } from "@/lib/recall";
 import type { Correction, ServiceStatus } from "@/lib/types";
+
+/**
+ * One-time fix for a voice saved with a cut sample but the whole passage as its
+ * script (see needsScriptRepair): replace the script with what's actually in the
+ * audio. Done before the main screen appears, so no clip is made with the old one.
+ */
+async function repairScript(v: VoiceProfile): Promise<VoiceProfile> {
+  const status = await fetchStatus().catch(() => null);
+  if (!status || status.mock.deapi) return v; // demo speaks with the browser voice; retry next load
+  // No script at all is safe (just a little less like them), so don't hold the app up long.
+  const refText = await Promise.race([sampleScript(v.wav), new Promise<string>((r) => setTimeout(() => r(""), 10_000))]);
+  const fixed = { ...v, refText, scriptChecked: true };
+  await saveVoice(fixed);
+  return fixed;
+}
 
 export default function Home() {
   // undefined = still loading from IndexedDB; null = no voice yet.
@@ -21,7 +37,7 @@ export default function Home() {
   const [changingVoice, setChangingVoice] = useState(false);
 
   useEffect(() => {
-    void loadVoice().then((v) => setVoice(v ?? null));
+    void loadVoice().then(async (v) => setVoice(v && needsScriptRepair(v) ? await repairScript(v) : (v ?? null)));
     void loadCorrections().then(setCorrections);
     void loadLearned().then(setLearned);
     void fetchStatus().then(setStatus).catch(() => {});
@@ -63,6 +79,7 @@ export default function Home() {
           setLearned([]);
           void clearClarity();
           void forgetFace();
+          resetTour();
           setCorrections([]);
           setVoice(null);
         }}
@@ -103,6 +120,11 @@ export default function Home() {
           <Link href="/log" className="foot__link">
             Clarity log
           </Link>
+        )}
+        {status?.localWhisper && (
+          <span className="demo-pill" title="UNMUTE_LOCAL_WHISPER is set: transcription runs on Whisper on this computer. Unset it before the demo.">
+            Dev · local Whisper
+          </span>
         )}
         {demo && (
           <span className="demo-pill" title="Add API keys in .env.local to use real transcription and your cloned voice.">

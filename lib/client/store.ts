@@ -16,6 +16,17 @@ export interface VoiceProfile {
   /** For a designed voice: the description it was made from. */
   description?: string;
   createdAt: number;
+  /** Set once refText is known to match the audio (see needsScriptRepair). */
+  scriptChecked?: boolean;
+}
+
+/**
+ * Voices saved before the sample limit went from 12 s to ~14 s: a long reading
+ * was cut to exactly 12 s but kept the whole passage as its script, which makes
+ * the clone speak the missing words. Such a voice needs its script redone.
+ */
+export function needsScriptRepair(v: VoiceProfile): boolean {
+  return !v.scriptChecked && v.source !== "uploaded" && !!v.refText && Math.abs(v.seconds - 12) < 0.01;
 }
 
 const DB_NAME = "unmute";
@@ -136,18 +147,25 @@ export const savePhrases = (phrases: Phrase[]) => set("phrases", phrases.slice(0
 // plays the instant it's tapped. Tied to the voice it was made with.
 interface PhraseAudio {
   voiceAt: number;
+  v?: number;
   clips: Record<string, Blob>;
 }
 
+// Bump to regenerate every stored clip once. 2: clean reference ending + matching script
+// (older clips could start with the end of the voice sample).
+const CLIPS_VERSION = 2;
+const current = (stored: { voiceAt: number; v?: number } | undefined, voiceAt: number) =>
+  !!stored && stored.voiceAt === voiceAt && stored.v === CLIPS_VERSION;
+
 export async function loadPhraseAudio(voiceAt: number): Promise<Record<string, Blob>> {
   const stored = await get<PhraseAudio>("phraseAudio");
-  return stored && stored.voiceAt === voiceAt ? stored.clips : {};
+  return stored && current(stored, voiceAt) ? stored.clips : {};
 }
 
 export async function savePhraseClip(voiceAt: number, text: string, clip: Blob): Promise<void> {
   const stored = await get<PhraseAudio>("phraseAudio");
-  const clips = stored && stored.voiceAt === voiceAt ? stored.clips : {};
-  await set("phraseAudio", { voiceAt, clips: { ...clips, [text]: clip } });
+  const clips = stored && current(stored, voiceAt) ? stored.clips : {};
+  await set("phraseAudio", { voiceAt, v: CLIPS_VERSION, clips: { ...clips, [text]: clip } });
 }
 
 // ── Learned sentences (instant recall) ───────────────────────
@@ -177,20 +195,21 @@ export async function clearLearned(): Promise<void> {
 // Tied to the voice it was made with; the most recent 60 are kept.
 interface LearnedAudio {
   voiceAt: number;
+  v?: number;
   clips: { text: string; blob: Blob; at: number }[];
 }
 const MAX_LEARNED_AUDIO = 60;
 
 export async function loadLearnedAudio(voiceAt: number): Promise<Map<string, Blob>> {
   const stored = await get<LearnedAudio>("learnedAudio");
-  const clips = stored && stored.voiceAt === voiceAt ? stored.clips : [];
+  const clips = stored && current(stored, voiceAt) ? stored.clips : [];
   return new Map(clips.map((c) => [c.text, c.blob]));
 }
 
 export async function saveLearnedClip(voiceAt: number, text: string, blob: Blob): Promise<void> {
   const stored = await get<LearnedAudio>("learnedAudio");
-  const clips = stored && stored.voiceAt === voiceAt ? stored.clips.filter((c) => c.text !== text) : [];
-  await set("learnedAudio", { voiceAt, clips: [...clips, { text, blob, at: Date.now() }].slice(-MAX_LEARNED_AUDIO) });
+  const clips = stored && current(stored, voiceAt) ? stored.clips.filter((c) => c.text !== text) : [];
+  await set("learnedAudio", { voiceAt, v: CLIPS_VERSION, clips: [...clips, { text, blob, at: Date.now() }].slice(-MAX_LEARNED_AUDIO) });
 }
 
 // ── Clarity log ──────────────────────────────────────────────

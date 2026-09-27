@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { deapiConfigured, transcribe } from "@/lib/server/deapi";
+import { deapiConfigured, localWhisperUrl, transcribe } from "@/lib/server/deapi";
 import { mockTranscript } from "@/lib/server/mock";
 import { errorResponse } from "@/lib/server/errors";
 import { guard } from "@/lib/server/ratelimit";
@@ -23,7 +23,7 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "That recording is too long. Keep it under a minute." }, { status: 413 });
     }
 
-    if (!deapiConfigured()) {
+    if (!deapiConfigured() && !localWhisperUrl()) {
       await new Promise((r) => setTimeout(r, 700)); // feel like a real round-trip
       return NextResponse.json(mockTranscript());
     }

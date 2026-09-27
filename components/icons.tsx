@@ -132,3 +132,14 @@ export const CloseIcon = ({ size = 24, className }: P) => (
     <path d="M6 6l12 12M18 6 6 18" />
   </svg>
 );
+export const EarIcon = ({ size = 24, className }: P) => (
+  <svg {...base(size)} className={className}>
+    <path d="M6.5 9.5a5.5 5.5 0 0 1 11 0c0 3.2-3.2 4.3-3.2 7a2.8 2.8 0 0 1-5.3 1.3" />
+    <path d="M9.5 9.5a2.5 2.5 0 0 1 5 0c0 1.4-1.2 1.9-1.6 2.9" />
+  </svg>
+);
+export const ChatIcon = ({ size = 24, className }: P) => (
+  <svg {...base(size)} className={className}>
+    <path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H11l-4.5 4v-4A2.5 2.5 0 0 1 4 13.5Z" />
+  </svg>
+);

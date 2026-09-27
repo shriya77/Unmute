@@ -27,6 +27,7 @@ export async function POST(req: Request) {
         ? body.vocabulary.slice(0, 100).map((w) => String(w).trim().slice(0, 60)).filter(Boolean)
         : undefined,
       likely: Array.isArray(body.likely) ? body.likely.slice(0, 3).map((l) => String(l).slice(0, 300)) : undefined,
+      partner: Array.isArray(body.partner) ? body.partner.slice(-2).map((l) => String(l).slice(0, 600)) : undefined,
     };
 
     if (!geminiConfigured()) {
